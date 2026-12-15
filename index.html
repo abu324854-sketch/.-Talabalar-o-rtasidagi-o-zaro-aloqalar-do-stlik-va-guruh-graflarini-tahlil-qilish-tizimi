@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>⚠️ MUHIM OGOHLANTIRISH! TIZIM BLOKLANDI</title>
+    <title>🚨 KRITIK TIZIM UZILISHI // TO'LOV TALAB QILINADI</title>
     <style>
         * {
             box-sizing: border-box;
@@ -13,188 +13,320 @@
         }
 
         body, html {
+            width: 100%;
             height: 100%;
-            background-color: #050000;
-            color: #ff1a1a;
+            background-color: #080000;
+            color: #ff1e1e;
             font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
-            animation: bgFlash 1s infinite alternate;
+            animation: strobeRed 0.45s infinite alternate;
         }
 
-        /* Orqa fonning vahimali miltillashi */
-        @keyframes bgFlash {
-            0% { background-color: #050000; }
-            100% { background-color: #2b0000; }
+        @keyframes strobeRed {
+            0% { background-color: #070000; }
+            100% { background-color: #3a0000; }
         }
 
-        /* Ekran bo'ylab xavf chiziqlari */
-        .hazard-stripe {
+        /* CRT chiziqlari va skaner nuri */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 0, 0, 0.06) 0px,
+                rgba(255, 0, 0, 0.06) 2px,
+                transparent 2px,
+                transparent 5px
+            );
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .scan-beam {
             position: fixed;
             left: 0;
             width: 100%;
-            height: 25px;
-            background: repeating-linear-gradient(
-                45deg,
-                #ff0000,
-                #ff0000 20px,
-                #000000 20px,
-                #000000 40px
+            height: 90px;
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                rgba(255, 0, 0, 0.28),
+                transparent
             );
-            z-index: 10;
+            animation: scanMove 2.2s linear infinite;
+            pointer-events: none;
+            z-index: 21;
         }
-        .top-stripe { top: 0; }
-        .bottom-stripe { bottom: 0; }
 
-        /* Asosiy ogohlantirish qutisi */
-        .alert-container {
-            width: 90%;
-            max-width: 850px;
-            border: 4px solid #ff0000;
-            background-color: rgba(15, 0, 0, 0.95);
-            padding: 40px 30px;
-            text-align: center;
-            box-shadow: 0 0 60px rgba(255, 0, 0, 0.8), inset 0 0 30px rgba(255, 0, 0, 0.4);
+        @keyframes scanMove {
+            0% { top: -120px; }
+            100% { top: 100%; }
+        }
+
+        .hazard-bar {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 28px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #ff0000,
+                #ff0000 18px,
+                #090000 18px,
+                #090000 36px
+            );
+            z-index: 25;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.85);
+        }
+
+        .top-bar { top: 0; }
+        .bottom-bar { bottom: 0; }
+
+        .terminal-frame {
             position: relative;
-            animation: shake 0.5s infinite;
+            z-index: 15;
+            width: 92%;
+            max-width: 920px;
+            background: rgba(12, 0, 0, 0.94);
+            border: 3px solid #ff1e1e;
+            box-shadow: 0 0 80px rgba(255, 0, 0, 0.9), inset 0 0 40px rgba(255, 0, 0, 0.35);
+            padding: 32px 28px;
+            text-align: center;
+            animation: jitter 0.18s infinite;
         }
 
-        /* Titraydigan effekt */
-        @keyframes shake {
-            0%, 100% { transform: translate(0, 0); }
-            25% { transform: translate(-2px, 2px); }
-            50% { transform: translate(2px, -2px); }
-            75% { transform: translate(-2px, -2px); }
+        @keyframes jitter {
+            0% { transform: translate(0, 0) skewX(0deg); }
+            25% { transform: translate(-2px, 1px) skewX(-0.4deg); }
+            50% { transform: translate(2px, -1px) skewX(0.4deg); }
+            75% { transform: translate(-1px, -2px) skewX(0deg); }
+            100% { transform: translate(1px, 2px) skewX(-0.2deg); }
         }
 
-        .warning-icon {
-            font-size: 5rem;
-            margin-bottom: 10px;
+        .alert-code {
             display: inline-block;
-            animation: pulse 0.6s infinite alternate;
-        }
-
-        @keyframes pulse {
-            from { transform: scale(1); text-shadow: 0 0 10px red; }
-            to { transform: scale(1.2); text-shadow: 0 0 30px red; }
-        }
-
-        .header-badge {
-            background-color: #ff0000;
-            color: #000000;
+            background: #ff0000;
+            color: #050000;
             font-weight: 900;
-            font-size: 1.2rem;
-            padding: 5px 15px;
-            display: inline-block;
+            padding: 6px 16px;
             letter-spacing: 3px;
-            margin-bottom: 20px;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            animation: blinkTag 0.35s infinite alternate;
         }
 
-        .main-title {
+        @keyframes blinkTag {
+            from { opacity: 1; }
+            to { opacity: 0.35; }
+        }
+
+        .glitch-title {
+            position: relative;
             font-family: 'Arial Black', Impact, sans-serif;
-            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-size: clamp(2.4rem, 7vw, 5.4rem);
             color: #ffffff;
-            text-shadow: 3px 3px 0px #ff0000, -3px -3px 0px #990000;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.05;
+            margin: 10px 0 18px;
+            text-shadow:
+                -4px 0 #ff0000,
+                4px 0 #8b0000,
+                0 0 30px rgba(255, 0, 0, 0.95);
+            animation: textGlitch 1.2s infinite;
         }
 
-        .danger-box {
-            border-top: 2px dashed #ff0000;
-            border-bottom: 2px dashed #ff0000;
-            padding: 20px 0;
-            margin: 20px 0;
-            color: #ffcccc;
-            font-size: 1.15rem;
-            line-height: 1.6;
+        @keyframes textGlitch {
+            0%, 92%, 100% { transform: translate(0, 0); }
+            93% { transform: translate(-6px, 2px); }
+            95% { transform: translate(6px, -2px); }
+            97% { transform: translate(-4px, -1px); }
         }
 
-        .highlight {
-            color: #ff3333;
-            font-weight: bold;
-            text-decoration: underline;
+        .countdown-box {
+            margin: 14px auto 20px;
+            padding: 12px 18px;
+            border: 2px solid #ff2a2a;
+            background: rgba(255, 0, 0, 0.12);
+            max-width: 520px;
         }
 
-        .status-bar {
-            display: flex;
-            justify-content: space-between;
-            background: #1a0000;
-            border: 1px solid #ff0000;
-            padding: 12px 20px;
-            margin-top: 25px;
-            font-size: 0.95rem;
-            color: #ff4d4d;
-        }
-
-        .sound-hint {
-            margin-top: 15px;
+        .countdown-label {
             font-size: 0.85rem;
-            color: #888;
+            color: #ff9999;
+            letter-spacing: 2px;
+        }
+
+        .countdown-timer {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #ff3b3b;
+            text-shadow: 0 0 18px rgba(255, 0, 0, 0.9);
+            margin-top: 4px;
+        }
+
+        .message-panel {
+            border-top: 2px solid rgba(255, 30, 30, 0.6);
+            border-bottom: 2px solid rgba(255, 30, 30, 0.6);
+            padding: 16px 10px;
+            color: #ffd6d6;
+            font-size: 1.1rem;
+            line-height: 1.55;
+        }
+
+        .message-panel strong {
+            color: #ff4444;
+        }
+
+        .log-box {
+            margin-top: 18px;
+            background: #060000;
+            border: 1px solid #990000;
+            padding: 12px;
+            text-align: left;
+            font-size: 0.85rem;
+            color: #ff6666;
+            height: 92px;
+            overflow: hidden;
+        }
+
+        .log-line {
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .footer-bar {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: #ff5555;
+        }
+
+        .audio-trigger {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: #ffaaaa;
+            letter-spacing: 1px;
         }
     </style>
 </head>
-<body onclick="playAlarm()">
+<body onclick="activateSiren()">
 
-    <div class="hazard-stripe top-stripe"></div>
+    <div class="hazard-bar top-bar"></div>
+    <div class="scanlines"></div>
+    <div class="scan-beam"></div>
 
-    <div class="alert-container">
-        <div class="warning-icon">⚠️</div><br>
-        <div class="header-badge">FAVQULODDA TIZIM BLOKLANISHI // XATO #402</div>
-        
-        <h1 class="main-title">PULI TO'LANMAGAN!</h1>
-        
-        <div class="danger-box">
-            <p><strong>DIQQAT! MUHIM OGOHLANTIRISH!</strong></p>
-            <p>Ushbu loyiha va server xizmatlari uchun belgilangan to'lov amalga oshirilmaganligi sababli tizimga kirish <span class="highlight">BUTUNLAY CHEKLANDI</span>.</p>
-            <p style="margin-top: 10px; color: #ff4d4d;">Ma'lumotlar bazasi va barcha fayllar bloklangan holatga o'tkazildi!</p>
+    <div class="terminal-frame">
+        <div class="alert-code">⚠️ SYSTEM LOCKDOWN // HTTP 402 PAYMENT REQUIRED</div>
+
+        <h1 class="glitch-title">PULI TO'LANMAGAN!</h1>
+
+        <div class="countdown-box">
+            <div class="countdown-label">TIZIMNI TO'LIQ UZISHGACHA QOLGAN VAQT</div>
+            <div class="countdown-timer" id="timer">00:04:59</div>
         </div>
 
-        <div class="status-bar">
-            <span>HOLAT: <strong>BLOKLANGAN (LOCKED)</strong></span>
-            <span>XAVF DARAJASI: <strong>YUQORI (CRITICAL)</strong></span>
+        <div class="message-panel">
+            <p><strong>DIQQAT!</strong> Loyiha va server xizmatlari uchun to'lov muddati o'tganligi sababli sayt faoliyati <strong>FAVQULODDA BLOKLANDI</strong>.</p>
+            <p>Barcha kirish nuqtalari yopildi. To'lov tasdiqlanmaguncha xizmat tiklanmaydi.</p>
         </div>
 
-        <div class="sound-hint" id="soundStatus">[ Ovozli ogohlantirishni faollashtirish uchun ekranga bosing ]</div>
+        <div class="log-box" id="logBox"></div>
+
+        <div class="footer-bar">
+            <span>NODE: <strong>LOCKED_BY_BILLING</strong></span>
+            <span>PRIORITY: <strong>CRITICAL_ALERT</strong></span>
+        </div>
+
+        <div class="audio-trigger" id="audioStatus">[ EKRANNING ISTALGAN JOYIGA BOSING — SIRENA YOQILADI ]</div>
     </div>
 
-    <div class="hazard-stripe bottom-stripe"></div>
+    <div class="hazard-bar bottom-bar"></div>
 
     <script>
-        let isPlaying = false;
+        let totalSeconds = 299;
+        const timerEl = document.getElementById("timer");
 
-        function playAlarm() {
-            if (isPlaying) return;
-            isPlaying = true;
-            document.getElementById('soundStatus').innerText = "🔊 OGOHLANTIRISH SIGNALI FAOL!";
-            document.getElementById('soundStatus').style.color = "#ff0000";
+        setInterval(() => {
+            if (totalSeconds > 0) totalSeconds--;
+            const hrs = String(Math.floor(totalSeconds / 3600)).padStart(2, "0");
+            const mins = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+            const secs = String(totalSeconds % 60).padStart(2, "0");
+            timerEl.textContent = `${hrs}:${mins}:${secs}`;
+        }, 1000);
 
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            
-            function beep() {
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-                
-                oscillator.type = 'sawtooth';
-                oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
-                oscillator.frequency.linearRampToValueAtTime(950, audioCtx.currentTime + 0.3);
-                
-                gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
-                
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-                
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.35);
+        const logs = [
+            "[ERR 402] Billing verification failed for primary instance.",
+            "[WARN] External API gateway access suspended by policy.",
+            "[LOCK] Public traffic routed to emergency warning screen.",
+            "[ALERT] Unpaid balance detected on active service contract.",
+            "[SYS] Watchdog daemon monitoring session state..."
+        ];
+
+        const logBox = document.getElementById("logBox");
+        let logIndex = 0;
+
+        function pushLog() {
+            const line = document.createElement("div");
+            line.className = "log-line";
+            const now = new Date().toTimeString().split(" ")[0];
+            line.textContent = `${now} ${logs[logIndex % logs.length]}`;
+            logBox.prepend(line);
+            if (logBox.children.length > 4) {
+                logBox.removeChild(logBox.lastChild);
+            }
+            logIndex++;
+        }
+
+        pushLog();
+        setInterval(pushLog, 1300);
+
+        let sirenStarted = false;
+
+        function activateSiren() {
+            if (sirenStarted) return;
+            sirenStarted = true;
+
+            const statusEl = document.getElementById("audioStatus");
+            statusEl.textContent = "🔊 XAVF SIRENASI ISHLAMOQDA";
+            statusEl.style.color = "#ff2222";
+            statusEl.style.fontWeight = "bold";
+
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+
+            function triggerPulse() {
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc.type = "sawtooth";
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(1120, now + 0.28);
+                osc.frequency.exponentialRampToValueAtTime(480, now + 0.55);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.18, now + 0.05);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc.start(now);
+                osc.stop(now + 0.6);
             }
 
-            beep();
-            setInterval(beep, 700);
+            triggerPulse();
+            setInterval(triggerPulse, 650);
         }
     </script>
-
 </body>
 </html>
