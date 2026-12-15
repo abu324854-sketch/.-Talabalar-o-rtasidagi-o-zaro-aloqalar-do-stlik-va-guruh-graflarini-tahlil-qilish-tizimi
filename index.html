@@ -3,57 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diqqat!</title>
+    <title>⚠️ MUHIM OGOHLANTIRISH! TIZIM BLOKLANDI</title>
     <style>
-        body, html {
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            user-select: none;
+        }
+
+        body, html {
             height: 100%;
-            background-color: #111111; /* To'q qora fon */
+            background-color: #050000;
+            color: #ff1a1a;
+            font-family: 'Courier New', Courier, monospace;
             display: flex;
             justify-content: center;
             align-items: center;
-            font-family: 'Arial Black', Impact, sans-serif;
             overflow: hidden;
+            animation: bgFlash 1s infinite alternate;
         }
 
-        .warning-box {
+        /* Orqa fonning vahimali miltillashi */
+        @keyframes bgFlash {
+            0% { background-color: #050000; }
+            100% { background-color: #2b0000; }
+        }
+
+        /* Ekran bo'ylab xavf chiziqlari */
+        .hazard-stripe {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 25px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ff0000,
+                #ff0000 20px,
+                #000000 20px,
+                #000000 40px
+            );
+            z-index: 10;
+        }
+        .top-stripe { top: 0; }
+        .bottom-stripe { bottom: 0; }
+
+        /* Asosiy ogohlantirish qutisi */
+        .alert-container {
+            width: 90%;
+            max-width: 850px;
+            border: 4px solid #ff0000;
+            background-color: rgba(15, 0, 0, 0.95);
+            padding: 40px 30px;
             text-align: center;
-            padding: 20px;
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.8), inset 0 0 30px rgba(255, 0, 0, 0.4);
+            position: relative;
+            animation: shake 0.5s infinite;
         }
 
-        .big-text {
-            color: #ff2a2a; /* Yorqin qizil rang */
-            font-size: 8vw; /* Ekran kengligiga qarab avtomatik kattalashadi */
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 5px;
-            text-shadow: 0 0 20px rgba(255, 42, 42, 0.7);
-            margin: 0;
-            animation: pulse 1.5s infinite; /* Miltillab turish effekti */
+        /* Titraydigan effekt */
+        @keyframes shake {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(-2px, 2px); }
+            50% { transform: translate(2px, -2px); }
+            75% { transform: translate(-2px, -2px); }
         }
 
-        .sub-text {
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            font-size: 1.5rem;
-            margin-top: 20px;
-            opacity: 0.8;
+        .warning-icon {
+            font-size: 5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: pulse 0.6s infinite alternate;
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-            100% { transform: scale(1); }
+            from { transform: scale(1); text-shadow: 0 0 10px red; }
+            to { transform: scale(1.2); text-shadow: 0 0 30px red; }
+        }
+
+        .header-badge {
+            background-color: #ff0000;
+            color: #000000;
+            font-weight: 900;
+            font-size: 1.2rem;
+            padding: 5px 15px;
+            display: inline-block;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .main-title {
+            font-family: 'Arial Black', Impact, sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: #ffffff;
+            text-shadow: 3px 3px 0px #ff0000, -3px -3px 0px #990000;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .danger-box {
+            border-top: 2px dashed #ff0000;
+            border-bottom: 2px dashed #ff0000;
+            padding: 20px 0;
+            margin: 20px 0;
+            color: #ffcccc;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            color: #ff3333;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #1a0000;
+            border: 1px solid #ff0000;
+            padding: 12px 20px;
+            margin-top: 25px;
+            font-size: 0.95rem;
+            color: #ff4d4d;
+        }
+
+        .sound-hint {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #888;
         }
     </style>
 </head>
-<body>
+<body onclick="playAlarm()">
 
-    <div class="warning-box">
-        <h1 class="big-text">PULI TO'LANMAGAN</h1>
-        <p class="sub-text">Sayt faoliyatini tiklash uchun to'lovni amalga oshiring.</p>
+    <div class="hazard-stripe top-stripe"></div>
+
+    <div class="alert-container">
+        <div class="warning-icon">⚠️</div><br>
+        <div class="header-badge">FAVQULODDA TIZIM BLOKLANISHI // XATO #402</div>
+        
+        <h1 class="main-title">PULI TO'LANMAGAN!</h1>
+        
+        <div class="danger-box">
+            <p><strong>DIQQAT! MUHIM OGOHLANTIRISH!</strong></p>
+            <p>Ushbu loyiha va server xizmatlari uchun belgilangan to'lov amalga oshirilmaganligi sababli tizimga kirish <span class="highlight">BUTUNLAY CHEKLANDI</span>.</p>
+            <p style="margin-top: 10px; color: #ff4d4d;">Ma'lumotlar bazasi va barcha fayllar bloklangan holatga o'tkazildi!</p>
+        </div>
+
+        <div class="status-bar">
+            <span>HOLAT: <strong>BLOKLANGAN (LOCKED)</strong></span>
+            <span>XAVF DARAJASI: <strong>YUQORI (CRITICAL)</strong></span>
+        </div>
+
+        <div class="sound-hint" id="soundStatus">[ Ovozli ogohlantirishni faollashtirish uchun ekranga bosing ]</div>
     </div>
+
+    <div class="hazard-stripe bottom-stripe"></div>
+
+    <script>
+        let isPlaying = false;
+
+        function playAlarm() {
+            if (isPlaying) return;
+            isPlaying = true;
+            document.getElementById('soundStatus').innerText = "🔊 OGOHLANTIRISH SIGNALI FAOL!";
+            document.getElementById('soundStatus').style.color = "#ff0000";
+
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            function beep() {
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+                oscillator.frequency.linearRampToValueAtTime(950, audioCtx.currentTime + 0.3);
+                
+                gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.35);
+            }
+
+            beep();
+            setInterval(beep, 700);
+        }
+    </script>
 
 </body>
 </html>
